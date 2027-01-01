@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="تطبيق سكنات الجزائر للكراء والبيع" />
+  <title>داري — سكنات الجزائر</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg-page: #090d12;
+      --bg-phone: #10161e;
+      --bg-card: #17202b;
+      --bg-card-hover: #1d2836;
+      --bg-chip: #1e2836;
+      --text-main: #f3f6fa;
+      --text-muted: #98a6b8;
+      --accent: #10b981;
+      --accent-dark: #062117;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --danger: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #162230, var(--bg-page) 68%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 415px;
+      height: 840px;
+      background: var(--bg-phone);
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-header {
+      padding: 14px 16px 12px;
+      background: rgba(16, 22, 30, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .auth-button {
+      background: var(--bg-chip);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      max-width: 145px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .app-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .demo-pill {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .location-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .select-control, .input-control, .textarea-control {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      outline: none;
+      width: 100%;
+    }
+
+    .select-control:focus, .input-control:focus, .textarea-control:focus {
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .view-toggle {
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent);
+      padding: 0 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chips-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .chips-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: var(--bg-chip);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: 0.18s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .card-banner {
+      height: 118px;
+      background: linear-gradient(135deg, #1a332d, #182536);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      background: rgba(10, 14, 20, 0.78);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+    }
+
+    .badge.owner {
+      color: var(--accent);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .fav-btn {
+      background: rgba(10, 14, 20, 0.78);
+      border: 1px solid var(--border);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .fav-btn.saved {
+      color: var(--danger);
+    }
+
+    .price-tag {
+      align-self: flex-start;
+      background: rgba(10, 14, 20, 0.86);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .card-body {
+      padding: 12px 14px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-loc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .meta-pill {
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .box-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .box-title {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .box-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .auth-switch-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .auth-switch-row button {
+      flex: 1;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: var(--bg-chip);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .btn-map-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+
+    .map-row-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .map-open-btn {
+      background: var(--accent);
+      color: var(--accent-dark);
+      text-decoration: none;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .msg-item {
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      cursor: pointer;
+    }
+
+    .msg-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .msg-preview {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #0d1218;
+      border-top: 1px solid var(--border);
+      padding: 8px 6px 10px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      font-weight: 700;
+      background: var(--accent-soft);
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: flex-end;
+      z-index: 30;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      background: var(--bg-card);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 18px 16px 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .close-btn {
+      background: var(--bg-chip);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin: 12px 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .toast {
+      position: absolute;
+      bottom: 74px;
+      left: 16px;
+      right: 16px;
+      background: #142922;
+      color: #a7f3d0;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      text-align: center;
+      display: none;
+      z-index: 40;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .empty-state {
+      min-height: 330px;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .empty-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 30px;
+      margin-bottom: 3px;
+    }
+
+    .photo-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .photo-action {
+      background: var(--bg-chip);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .photo-action:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .photo-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .photo-preview {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-photo {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 27px;
+      height: 27px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      background: rgba(9, 13, 18, 0.88);
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .card-banner.has-photo {
+      background-position: center;
+      background-size: cover;
+    }
+
+    .card-banner.has-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 8, 12, 0.12), rgba(5, 8, 12, 0.82));
+    }
+
+    .card-banner.has-photo {
+      position: relative;
+    }
+
+    .card-banner.has-photo .banner-top,
+    .card-banner.has-photo .price-tag {
+      position: relative;
+      z-index: 1;
+    }
+
+    .property-gallery {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 82%;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin: 10px 0;
+      scrollbar-width: none;
+    }
+
+    .property-gallery::-webkit-scrollbar {
+      display: none;
+    }
+
+    .property-gallery img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      scroll-snap-align: start;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        display: block;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .phone-frame {
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        min-height: 100dvh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .top-header {
+        padding-top: calc(12px + env(safe-area-inset-top));
+      }
+
+      .bottom-nav {
+        padding-bottom: calc(10px + env(safe-area-inset-bottom));
+      }
+
+      .modal-sheet {
+        max-height: 88dvh;
+        overflow-y: auto;
+        padding-bottom: calc(22px + env(safe-area-inset-bottom));
+      }
+
+      .toast {
+        bottom: calc(74px + env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="top-header" id="topHeader">
+      <div class="header-title-row">
+        <span class="app-tag">🏠 داري</span>
+        <button type="button" class="auth-button" id="authButton">تسجيل الدخول</button>
+      </div>
+
+      <div id="exploreControls">
+        <div class="location-row">
+          <select id="wilayaFilter" class="select-control" aria-label="اختر ال
+            <option value="all">كل الولايات</option>
+          </select>
+          <input id="areaFilter" type="text" class="input-control" placeholder="البلدية أو الحي" aria-label="البلدية أو الحي" />
+          <select id="maxBudgetFilter" class="select-control" aria-label="السقف السعري" style="max-width: 145px;">
+            <option value="all">كل الميزانيات</option>
+            <option value="25000">حتى 25,000 دج</option>
+            <option value="45000">حتى 45,000 دج</option>
+            <option value="100000">حتى 100,000 دج</option>
+          </select>
+        </div>
+
+        <div class="search-box">
+          <input id="searchInput" type="text" class="input-control" placeholder="ابحث بالحي، قرب الجامعة، أو الكلمات..." />
+          <button id="toggleViewBtn" class="view-toggle">خريطة</button>
+        </div>
+
+        <div class="chips-row" id="categoryChips">
+          <button class="chip active" data-cat="all">الكل</button>
+          <button class="chip" data-cat="شهري">كراء شهري</button>
+          <button class="chip" data-cat="يومي">كراء يومي</button>
+          <button class="chip" data-cat="طالب">غرفة / طالب</button>
+          <button class="chip" data-cat="بيع">بيع</button>
+          <button class="chip" data-cat="ماء24">💧 ماء 24/24</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-area" id="contentArea"></div>
+
+    <div class="toast" id="toastBox"></div>
+
+    <div class="modal-backdrop" id="detailModal">
+      <div class="modal-sheet" id="modalContent"></div>
+    </div>
+
+    <nav class="bottom-nav" aria-label="التنقل السفلي">
+      <button class="nav-btn active" data-tab="explore">
+        <span>🔍</span>
+        <span>اكتشف</span>
+      </button>
+      <button class="nav-btn" data-tab="saved">
+        <span>❤️</span>
+        <span>المفضلة</span>
+      </button>
+      <button class="nav-btn" data-tab="add">
+        <span>➕</span>
+        <span>أضف سكن</span>
+      </button>
+      <button class="nav-btn" data-tab="messages">
+        <span>💬</span>
+        <span>المراسلات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- DARI_RUNTIME_CONFIG -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    function getGoogleMapsUrl(queryText) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryText)}`;
+    }
+
+    const runtimeConfig = window.DARI_CONFIG || {};
+    const storageBucket = "property-images";
+    let supabaseClient = null;
+    let supabaseSetupError = "";
+    if (!runtimeConfig.VITE_SUPABASE_URL || !runtimeConfig.VITE_SUPABASE_ANON_KEY) {
+      supabaseSetupError = "أضف إعدادات Supabase إلى ملف .env ثم أعد تشغيل التطبيق";
+    } else if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      supabaseSetupError = "تعذر تحميل مكتبة Supabase. تحقق من اتصال الإنترنت";
+    } else {
+      try {
+        supabaseClient = window.supabase.createClient(
+          runtimeConfig.VITE_SUPABASE_URL,
+          runtimeConfig.VITE_SUPABASE_ANON_KEY
+        );
+      } catch (error) {
+        supabaseSetupError = "إعدادات Supabase غير صالحة";
+        console.error("تعذر تهيئة Supabase", error);
+      }
+    }
+
+    let listings = [];
+    let currentUser = null;
+    let pendingAuthAction = null;
+    let authMode = "login";
+    let editingListingId = null;
+    let retainedImages = [];
+    let removedImages = [];
+    const algerianWilayas = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
+      "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
+      "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
+      "16 - الجزائر", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
+      "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
+      "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+      "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+      "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
+      "46 - عين تموشنت", "47 - غرداية", "48 - غليزان"
+    ];
+
+    let pendingImages = [];
+    const MAX_IMAGE_COUNT = 5;
+    const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+    const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+    let savedIds = new Set();
+
+    let activeTab = "explore";
+    let activeCat = "all";
+    let isMapView = false;
+
+    const contentArea = document.getElementById("contentArea");
+    const exploreControls = document.getElementById("exploreControls");
+    const searchInput = document.getElementById("searchInput");
+    const wilayaFilter = document.getElementById("wilayaFilter");
+    const areaFilter = document.getElementById("areaFilter");
+    const maxBudgetFilter = document.getElementById("maxBudgetFilter");
+    const toggleViewBtn = document.getElementById("toggleViewBtn");
+    const detailModal = document.getElementById("detailModal");
+    const modalContent = document.getElementById("modalContent");
+    const toastBox = document.getElementById("toastBox");
+    const authButton = document.getElementById("authButton");
+
+    function showToast(msg) {
+      toastBox.textContent = msg;
+      toastBox.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toastBox.classList.remove("show"), 2200);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function mapProperty(row) {
+      return {
+        id: row.id,
+        ownerId: row.owner_id,
+        title: row.title,
+        wilaya: row.wilaya,
+        area: row.area,
+        mapQuery: row.map_query,
+        cat: row.category,
+        priceLabel: row.price_label,
+        numericPrice: Number(row.numeric_price),
+        ownerType: row.owner_type,
+        isOwner: row.is_owner,
+        rooms: row.rooms,
+        floor: row.floor,
+        water24: row.water24,
+        features: Array.isArray(row.features) ? row.features : [],
+        images: Array.isArray(row.images) ? row.images : [],
+        desc: row.description || ""
+      };
+    }
+
+    function getFilteredListings() {
+      const q = searchInput.value.trim().toLowerCase();
+      const w = wilayaFilter.value;
+      const a = areaFilter.value.trim().toLowerCase();
+      const budget = maxBudgetFilter.value === "all" ? Infinity : Number(maxBudgetFilter.value);
+
+      return listings.filter(item => {
+        const matchCat =
+          activeCat === "all" ||
+          (activeCat === "ماء24" ? item.water24 : item.cat === activeCat);
+        const matchWilaya = w === "all" || item.wilaya === w;
+        const matchArea = a === "" || item.area.toLowerCase().includes(a);
+        const matchBudget = item.numericPrice <= budget;
+        const matchQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.area.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q);
+        return matchCat && matchWilaya && matchArea && matchBudget && matchQuery;
+      });
+    }
+
+    function renderListingCard(item) {
+      const firstImage = item.images[0];
+      return `
+        <div class="card" onclick="openModal('${escapeHtml(item.id)}')">
+          <div class="card-banner ${firstImage ? "has-photo" : ""}" ${firstImage ? `style="background-image:url('${escapeHtml(firstImage)}')"` : ""}>
+            <div class="banner-top">
+              <span class="badge ${item.isOwner ? "owner" : ""}">${escapeHtml(item.ownerType)}</span>
+              <button class="fav-btn ${savedIds.has(item.id) ? "saved" : ""}" onclick="toggleFav(event, '${escapeHtml(item.id)}')" title="حفظ" aria-label="إضافة إلى المفضلة">
+                ${savedIds.has(item.id) ? "♥" : "♡"}
+              </button>
+            </div>
+            <span class="price-tag">${escapeHtml(item.priceLabel)}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${escapeHtml(item.title)}</div>
+            <div class="card-loc">${escapeHtml(item.area)} • ${escapeHtml(item.rooms)} • ${escapeHtml(item.floor)}</div>
+            <div class="meta-row">
+              ${item.features.map(f => `<span class="meta-pill">${escapeHtml(f)}</span>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExplore() {
+      if (!supabaseClient) {
+        contentArea.innerHTML = `
+          <div class="box-panel empty-state">
+            <div class="empty-icon">☁️</div>
+            <div class="box-title">يلزم إعداد الاتصال السحابي</div>
+            <div class="box-sub">${escapeHtml(supabaseSetupError || "تحقق من إعدادات Supabase ثم أعد تشغيل التطبيق.")}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const filtered = getFilteredListings();
+
+      if (isMapView) {
+        contentArea.innerHTML = `
+          <div class="results-bar">
+            <span>فتح المواقع على Google Maps (${filtered.length})</span>
+            <span>خريطة خارجية</span>
+          </div>
+          <div class="box-panel">
+            <div class="box-title">🗺️ الانتقال المباشر إلى Google Maps</div>
+            <div class="box-sub">اضغط على زر "Google Maps" بجانب أي سكن لفتح موقعه مباشرة في خرائط جوجل.</div>
+          </div>
+          ${filtered.length ? filtered.map(item => `
+            <div class="map-row-card">
+              <div>
+                <div class="card-title" style="margin-bottom:2px;">${escapeHtml(item.title)}</div>
+                <div class="card-loc" style="margin-bottom:0;">${escapeHtml(item.area)} — <strong>${escapeHtml(item.priceLabel)}</strong></div>
+              </div>
+              <a class="map-open-btn" href="${escapeHtml(getGoogleMapsUrl(item.mapQuery))}" target="_blank" rel="noopener noreferrer">
+                Google Maps ↗
+              </a>
+            </div>
+          `).join("") : `
+            <div class="box-panel empty-state">
+              <div class="empty-icon">🗺️</div>
+              <div class="box-title">لا توجد مواقع لعرضها بعد</div>
+              <div class="box-sub">أضف إعلاناً أولاً، ثم يمكنك فتح موقعه مباشرة على Google Maps.</div>
+              <button class="btn-primary" onclick="openAddListing()">➕ أضف سكن</button>
+            </div>
+          `}
+        `;
+        return;
+      }
+
+      contentArea.innerHTML = `
+        <div class="results-bar">
+          <span>النتائج المتاحة: <strong>${filtered.length}</strong></span>
+          <span>الإعلانات المنشورة</span>
+        </div>
+        ${filtered.length ? filtered.map(renderListingCard).join("") : `
+          <div class="box-panel empty-state">
+            <div class="empty-icon">🏠</div>
+            <div class="box-title">لا توجد إعلانات سكن بعد</div>
+            <div class="box-sub">كن أول من ينشر إعلاناً. أضف السكن وصور الإعلان ليظهر هنا للبحث والمفضلة.</div>
+            <button class="btn-primary" onclick="openAddListing()">➕ أضف أول سكن</button>
+          </div>
+        `}
+      `;
+    }
+
+    function renderSaved() {
+      if (!currentUser) {
+        contentArea.innerHTML = `
+          <div class="box-panel empty-state">
+            <div class="empty-icon">❤️</div>
+            <div class="box-title">سجّل الدخول لعرض المفضلة</div>
+            <div class="box-sub">تُحفظ المفضلة في حسابك وتبقى متاحة على أجهزتك.</div>
+            <button type="button" class="btn-primary" data-action="open-auth">تسجيل الدخول</button>
+          </div>
+        `;
+        return;
+      }
+
+      const savedItems = listings.filter(item => savedIds.has(item.id));
+      contentArea.innerHTML = `
+        <div class="results-bar">
+          <span>السكنات المحفوظة: <strong>${savedItems.length}</strong></span>
+          <span>المفضلة</span>
+        </div>
+        ${savedItems.length ? savedItems.map(renderListingCard).join("") : `
+          <div class="box-panel" style="text-align:center;">
+            <div class="box-title">قائمة المفضلة فارغة</div>
+            <div class="box-sub">اضغط على أيقونة القلب في أي بطاقة سكن لحفظها والعودة إليها بسهولة.</div>
+          </div>
+        `}
+      `;
+    }
+
+    function renderAddForm(item = null) {
+      editingListingId = item ? item.id : null;
+      retainedImages = item ? [...item.images] : [];
+      removedImages = [];
+      const area = item ? item.area.split("،")[0].trim() : "";
+      contentArea.innerHTML = `
+        <form class="box-panel" id="addListingForm">
+          <div class="box-title">${item ? "✏️ تعديل إعلان السكن" : "➕ إضافة إعلان سكن جديد"}</div>
+          <div class="box-sub">أدخل بيانات السكن ليتم إضافته فوراً إلى قائمة البحث مع رابط موقع على Google Maps.</div>
+
+          <input id="newTitle" type="text" class="input-control" placeholder="عنوان السكن (مثال: شقة F3 قريبة من الجامعة)" value="${item ? escapeHtml(item.title) : ""}" required />
+
+          <div class="form-grid">
+            <select id="newWilaya" class="select-control" required>
+              <option value="">اختر الولاية</option>
+            </select>
+            <select id="newCat" class="select-control">
+              <option value="شهري" ${item && item.cat === "شهري" ? "selected" : ""}>كراء شهري</option>
+              <option value="يومي" ${item && item.cat === "يومي" ? "selected" : ""}>كراء يومي</option>
+              <option value="طالب" ${item && item.cat === "طالب" ? "selected" : ""}>غرفة / طالب</option>
+              <option value="بيع" ${item && item.cat === "بيع" ? "selected" : ""}>بيع</option>
+            </select>
+          </div>
+
+          <div class="form-grid">
+            <input id="newArea" type="text" class="input-control" placeholder="الحي أو البلدية" value="${escapeHtml(area)}" required />
+            <input id="newPrice" type="number" class="input-control" placeholder="السعر (دج)" min="1" value="${item ? escapeHtml(item.numericPrice) : ""}" required />
+          </div>
+
+          <div class="form-grid">
+            <input id="newRooms" type="text" class="input-control" placeholder="عدد الغرف (مثال: 3 غرف)" value="${item ? escapeHtml(item.rooms) : "3 غرف"}" />
+            <select id="newOwner" class="select-control">
+              <option value="true" ${item && item.isOwner ? "selected" : ""}>مالك مباشر</option>
+              <option value="false" ${item && !item.isOwner ? "selected" : ""}>وكالة عقارية</option>
+            </select>
+          </div>
+
+          <textarea id="newDesc" rows="3" class="textarea-control" placeholder="وصف مختصر للسكن والمرافق القريبة...">${item ? escapeHtml(item.desc) : ""}</textarea>
+
+          <div class="photo-actions">
+            <button type="button" class="photo-action" id="cameraBtn">📷 تصوير بالكاميرا</button>
+            <button type="button" class="photo-action" id="galleryBtn">🖼️ اختيار صور من الجهاز</button>
+          </div>
+          <input id="cameraInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" capture="environment" hidden />
+          <input id="galleryInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden />
+          <div class="box-sub">حتى 5 صور بصيغة JPG أو PNG أو WebP، بحد أقصى 5 ميغابايت للصورة.</div>
+          <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+
+          <button type="submit" class="btn-primary">${item ? "حفظ التعديلات" : "نشر الإعلان"}</button>
+        </form>
+      `;
+      populateWilayaFilters(item ? item.wilaya : "", false);
+      renderPendingPhotos();
+    }
+
+    function renderMessages() {
+      contentArea.innerHTML = `
+        <div class="results-bar">
+          <span>المراسلات</span>
+          <span>المراسلات</span>
+        </div>
+        <div class="box-panel empty-state">
+          <div class="empty-icon">💬</div>
+          <div class="box-title">لا توجد محادثات بعد</div>
+          <div class="box-sub">المراسلات غير متاحة في هذه المرحلة.</div>
+        </div>
+      `;
+    }
+
+    function updateAuthButton() {
+      if (currentUser) {
+        authButton.textContent = "تسجيل الخروج";
+        authButton.title = currentUser.email || "الحساب";
+      } else {
+        authButton.textContent = "تسجيل الدخول";
+        authButton.title = "";
+      }
+    }
+
+    function requestSignIn(afterSignIn = null) {
+      pendingAuthAction = afterSignIn;
+      authMode = "login";
+      activeTab = "auth";
+      render();
+      showToast(currentUser ? "يجب تسجيل الدخول للمتابعة" : "سجّل الدخول للمتابعة");
+    }
+
+    function openAddListing() {
+      if (!currentUser) {
+        requestSignIn(() => {
+          activeTab = "add";
+          render();
+        });
+        return;
+      }
+      activeTab = "add";
+      render();
+    }
+
+    function renderAuth() {
+      if (!supabaseClient) {
+        contentArea.innerHTML = `
+          <div class="box-panel">
+            <div class="box-title">إعداد الاتصال السحابي</div>
+            <div class="box-sub">${escapeHtml(supabaseSetupError || "تحقق من إعدادات Supabase.")}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const signingUp = authMode === "signup";
+      contentArea.innerHTML = `
+        <form class="box-panel" id="authForm">
+          <div class="box-title">${signingUp ? "إنشاء حساب جديد" : "تسجيل الدخول"}</div>
+          <div class="box-sub">استخدم بريدك الإلكتروني لإدارة إعلاناتك ومفضلتك.</div>
+          <input name="email" type="email" class="input-control" placeholder="البريد الإلكتروني" autocomplete="email" required />
+          <input name="password" type="password" class="input-control" placeholder="كلمة المرور (8 أحرف على الأقل)" minlength="8" autocomplete="${signingUp ? "new-password" : "current-password"}" required />
+          ${signingUp ? '<input name="confirmPassword" type="password" class="input-control" placeholder="تأكيد كلمة المرور" minlength="8" autocomplete="new-password" required />' : ""}
+          <button type="submit" class="btn-primary">${signingUp ? "إنشاء الحساب" : "دخول"}</button>
+          <div class="auth-switch-row">
+            <button type="button" class="btn-secondary" data-auth-mode="${signingUp ? "login" : "signup"}">${signingUp ? "لديك حساب؟ دخول" : "إنشاء حساب"}</button>
+          </div>
+        </form>
+      `;
+    }
+
+    async function loadListings() {
+      const { data, error } = await supabaseClient
+        .from("properties")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      listings = data.map(mapProperty);
+      render();
+    }
+
+    async function loadFavorites() {
+      if (!currentUser) {
+        savedIds.clear();
+        return;
+      }
+      const { data, error } = await supabaseClient
+        .from("favorites")
+        .select("property_id")
+        .eq("user_id", currentUser.id);
+      if (error) throw error;
+      savedIds = new Set(data.map(favorite => favorite.property_id));
+    }
+
+    function handleSessionChange(session) {
+      const previousUserId = currentUser ? currentUser.id : null;
+      currentUser = session ? session.user : null;
+      updateAuthButton();
+      if (previousUserId === (currentUser ? currentUser.id : null)) return;
+
+      if (!currentUser) {
+        savedIds.clear();
+        if (activeTab === "saved") activeTab = "explore";
+        render();
+        return;
+      }
+
+      window.setTimeout(async () => {
+        try {
+          await loadFavorites();
+          render();
+        } catch (error) {
+          console.error("تعذر تحميل المفضلة", error);
+          showToast("تعذر تحميل المفضلة من الخادم");
+        }
+      }, 0);
+    }
+
+    async function initializeApp() {
+      updateAuthButton();
+      if (!supabaseClient) {
+        render();
+        showToast(supabaseSetupError || "إعداد Supabase غير مكتمل");
+        return;
+      }
+
+      try {
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        handleSessionChange(data.session);
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+          handleSessionChange(session);
+        });
+      } catch (error) {
+        console.error("تعذر استعادة جلسة الدخول", error);
+        showToast("تعذر التحقق من جلسة الدخول");
+      }
+
+      try {
+        await loadListings();
+      } catch (error) {
+        console.error("تعذر تحميل العقارات", error);
+        showToast("تعذر تحميل العقارات. تحقق من اتصال Supabase");
+      }
+
+      if (currentUser) {
+        try {
+          await loadFavorites();
+        } catch (error) {
+          console.error("تعذر تحميل المفضلة", error);
+          showToast("تعذر تحميل المفضلة من الخادم");
+        }
+      }
+      render();
+    }
+
+    async function finishSignIn() {
+      await loadFavorites();
+      const nextAction = pendingAuthAction;
+      pendingAuthAction = null;
+      if (nextAction) {
+        await nextAction();
+      } else {
+        activeTab = "explore";
+        render();
+      }
+    }
+
+    async function submitAuthForm(form) {
+      const formData = new FormData(form);
+      const email = String(formData.get("email") || "").trim();
+      const password = String(formData.get("password") || "");
+      const formControls = Array.from(form.querySelectorAll("input, select, textarea, button"));
+      formControls.forEach(control => {
+        control.disabled = true;
+      });
+
+      try {
+        if (authMode === "signup") {
+          if (password !== formData.get("confirmPassword")) {
+            showToast("كلمتا المرور غير متطابقتين");
+            return;
+          }
+          const { data, error } = await supabaseClient.auth.signUp({ email, password });
+          if (error) throw error;
+          if (data.session) {
+            handleSessionChange(data.session);
+            await finishSignIn();
+            showToast("تم إنشاء الحساب وتسجيل الدخول");
+          } else {
+            authMode = "login";
+            render();
+            showToast("تحقق من بريدك الإلكتروني لتفعيل الحساب");
+          }
+        } else {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          handleSessionChange(data.session);
+          await finishSignIn();
+          showToast("تم تسجيل الدخول بنجاح");
+        }
+      } catch (error) {
+        console.error("تعذر إكمال المصادقة", error);
+        showToast(`تعذر إكمال العملية: ${error.message || "تحقق من البيانات وحاول مجدداً"}`);
+      } finally {
+        if (form.isConnected) formControls.forEach(control => {
+          control.disabled = false;
+        });
+      }
+    }
+
+    function storageObjectPath(url) {
+      const marker = `/storage/v1/object/public/${storageBucket}/`;
+      const markerIndex = typeof url === "string" ? url.indexOf(marker) : -1;
+      return markerIndex < 0 ? null : url.slice(markerIndex + marker.length);
+    }
+
+    async function removeStoredImages(urls) {
+      const paths = [...new Set(urls.map(storageObjectPath).filter(Boolean))];
+      if (!paths.length) return;
+      const { error } = await supabaseClient.storage.from(storageBucket).remove(paths);
+      if (error) throw error;
+    }
+
+    async function uploadPendingImages() {
+      const uploaded = [];
+      try {
+        for (const dataUrl of pendingImages) {
+          const blob = await (await fetch(dataUrl)).blob();
+          const extensions = {
+            "image/jpeg": "jpg",
+            "image/png": "png",
+            "image/webp": "webp"
+          };
+          const extension = extensions[blob.type];
+          if (!extension || blob.size > MAX_IMAGE_SIZE) {
+            throw new Error("إحدى الصور لا تطابق الصيغة أو الحجم المسموح");
+          }
+          if (!window.crypto || typeof window.crypto.randomUUID !== "function") {
+            throw new Error("تعذر إنشاء مسار آمن للصورة على هذا الجهاز");
+          }
+
+          const path = `${currentUser.id}/${window.crypto.randomUUID()}.${extension}`;
+          const { error } = await supabaseClient.storage
+            .from(storageBucket)
+            .upload(path, blob, { contentType: blob.type, upsert: false });
+          if (error) throw error;
+          const { data } = supabaseClient.storage.from(storageBucket).getPublicUrl(path);
+          uploaded.push({ path, url: data.publicUrl });
+        }
+        return uploaded;
+      } catch (error) {
+        const uploadedPaths = uploaded.map(image => image.path);
+        if (uploadedPaths.length) {
+          const { error: cleanupError } = await supabaseClient.storage
+            .from(storageBucket)
+            .remove(uploadedPaths);
+          if (cleanupError) {
+            console.error("تعذر تنظيف الصور التي رُفعت جزئياً", cleanupError);
+            throw new Error(`${error.message}; تعذر أيضاً تنظيف الصور التي رُفعت جزئياً`);
+          }
+        }
+        throw error;
+      }
+    }
+
+    async function saveListing(form) {
+      if (!currentUser) {
+        requestSignIn(() => {
+          activeTab = "add";
+          render();
+        });
+        return;
+      }
+
+      const editing = editingListingId
+        ? listings.find(item => item.id === editingListingId)
+        : null;
+      if (editingListingId && (!editing || editing.ownerId !== currentUser.id)) {
+        showToast("لا يمكنك تعديل إعلان مستخدم آخر");
+        return;
+      }
+
+      const formControls = Array.from(form.querySelectorAll("input, select, textarea, button"));
+      formControls.forEach(control => {
+        control.disabled = true;
+      });
+      let uploadedImages = [];
+      let cleanupFailed = false;
+      try {
+        uploadedImages = await uploadPendingImages();
+        const title = document.getElementById("newTitle").value.trim();
+        const wilaya = document.getElementById("newWilaya").value;
+        const category = document.getElementById("newCat").value;
+        const areaName = document.getElementById("newArea").value.trim();
+        const numericPrice = Number(document.getElementById("newPrice").value);
+        const isOwner = document.getElementById("newOwner").value === "true";
+        const payload = {
+          owner_id: currentUser.id,
+          title,
+          wilaya,
+          area: `${areaName}، ${wilaya}`,
+          map_query: `${areaName} ${wilaya} الجزائر`,
+          category,
+          price_label: `${numericPrice.toLocaleString("en-US")} ${category === "يومي" ? "دج / يوم" : category === "بيع" ? "دج" : "دج / شهر"}`,
+          numeric_price: numericPrice,
+          owner_type: isOwner ? "مالك مباشر" : "وكالة عقارية",
+          is_owner: isOwner,
+          rooms: document.getElementById("newRooms").value.trim() || "غرفتان",
+          floor: editing ? editing.floor : "الطابق 2",
+          water24: editing ? editing.water24 : true,
+          features: editing ? editing.features : ["💧 ماء 24/24", "🌐 Fibre"],
+          images: [...retainedImages, ...uploadedImages.map(image => image.url)],
+          description: document.getElementById("newDesc").value.trim() || "إعلان سكن مضاف عبر التطبيق."
+        };
+
+        const response = editing
+          ? await supabaseClient.from("properties").update(payload)
+            .eq("id", editing.id).eq("owner_id", currentUser.id).select().single()
+          : await supabaseClient.from("properties").insert(payload).select().single();
+        if (response.error) throw response.error;
+
+        const savedItem = mapProperty(response.data);
+        listings = editing
+          ? listings.map(item => item.id === savedItem.id ? savedItem : item)
+          : [savedItem, ...listings];
+        const oldImagesToRemove = editing ? [...removedImages] : [];
+        pendingImages = [];
+        retainedImages = [];
+        removedImages = [];
+        editingListingId = null;
+        activeTab = "explore";
+        render();
+
+        if (oldImagesToRemove.length) {
+          try {
+            await removeStoredImages(oldImagesToRemove);
+          } catch (error) {
+            console.error("تم حفظ العقار لكن تعذر حذف الصور القديمة", error);
+            showToast("تم حفظ التعديلات لكن تعذر حذف بعض الصور القديمة");
+            return;
+          }
+        }
+        showToast(editing ? "تم حفظ تعديلات العقار" : "تم نشر العقار");
+      } catch (error) {
+        if (uploadedImages.length) {
+          try {
+            const { error: cleanupError } = await supabaseClient.storage.from(storageBucket)
+              .remove(uploadedImages.map(image => image.path));
+            if (cleanupError) throw cleanupError;
+          } catch (cleanupError) {
+            cleanupFailed = true;
+            console.error("تعذر تنظيف الصور بعد فشل حفظ العقار", cleanupError);
+          }
+        }
+        console.error("تعذر حفظ العقار", error);
+        showToast(`تعذر حفظ العقار: ${error.message || "تحقق من الاتصال وحاول مجدداً"}${cleanupFailed ? " وتعذر تنظيف الصور المرفوعة" : ""}`);
+      } finally {
+        if (form.isConnected) formControls.forEach(control => {
+          control.disabled = false;
+        });
+      }
+    }
+
+    async function deleteListing(id) {
+      const item = listings.find(listing => listing.id === id);
+      if (!currentUser) {
+        requestSignIn(() => deleteListing(id));
+        return;
+      }
+      if (!item || item.ownerId !== currentUser.id) {
+        showToast("يمكنك حذف عقاراتك فقط بعد تسجيل الدخول");
+        return;
+      }
+      if (!window.confirm("هل تريد حذف هذا العقار؟")) return;
+
+      const { data, error } = await supabaseClient.from("properties")
+        .delete().eq("id", id).eq("owner_id", currentUser.id).select("id").maybeSingle();
+      if (error || !data) {
+        console.error("تعذر حذف العقار", error);
+        showToast(`تعذر حذف العقار: ${error ? error.message : "لم يتم العثور على الإعلان"}`);
+        return;
+      }
+
+      listings = listings.filter(listing => listing.id !== id);
+      savedIds.delete(id);
+      closeModal();
+      render();
+      try {
+        await removeStoredImages(item.images);
+        showToast("تم حذف العقار");
+      } catch (error) {
+        console.error("تم حذف العقار لكن تعذر حذف صوره", error);
+        showToast("تم حذف العقار لكن تعذر حذف بعض صوره");
+      }
+    }
+
+    function editListing(id) {
+      const item = listings.find(listing => listing.id === id);
+      if (!currentUser) {
+        requestSignIn(() => editListing(id));
+        return;
+      }
+      if (!item || item.ownerId !== currentUser.id) {
+        showToast("يمكنك تعديل عقاراتك فقط");
+        return;
+      }
+      closeModal();
+      activeTab = "add";
+      syncTabUI();
+      renderAddForm(item);
+    }
+
+    async function handleAuthButton() {
+      if (!supabaseClient) {
+        requestSignIn();
+        return;
+      }
+      if (!currentUser) {
+        requestSignIn();
+        return;
+      }
+
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) {
+        console.error("تعذر تسجيل الخروج", error);
+        showToast(`تعذر تسجيل الخروج: ${error.message}`);
+        return;
+      }
+      pendingAuthAction = null;
+      handleSessionChange(null);
+      showToast("تم تسجيل الخروج");
+    }
+
+    function syncTabUI() {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === activeTab);
+      });
+      exploreControls.style.display = activeTab === "explore" ? "block" : "none";
+    }
+
+    function render() {
+      syncTabUI();
+      if (activeTab === "explore") renderExplore();
+      else if (activeTab === "saved") renderSaved();
+      else if (activeTab === "add") renderAddForm();
+      else if (activeTab === "auth") renderAuth();
+      else if (activeTab === "messages") renderMessages();
+    }
+
+    window.toggleFav = function(e, id) {
+      e.stopPropagation();
+      return toggleFavorite(id);
+    };
+
+    async function toggleFavorite(id) {
+      if (!currentUser) {
+        requestSignIn(() => toggleFavorite(id));
+        return;
+      }
+
+      if (savedIds.has(id)) {
+        const { error } = await supabaseClient.from("favorites")
+          .delete().eq("user_id", currentUser.id).eq("property_id", id);
+        if (error) {
+          console.error("تعذر إزالة العقار من المفضلة", error);
+          showToast(`تعذر تحديث المفضلة: ${error.message}`);
+          return;
+        }
+        savedIds.delete(id);
+        showToast("تمت الإزالة من المفضلة");
+      } else {
+        const { error } = await supabaseClient.from("favorites")
+          .insert({ user_id: currentUser.id, property_id: id });
+        if (error) {
+          console.error("تعذر حفظ العقار في المفضلة", error);
+          showToast(`تعذر تحديث المفضلة: ${error.message}`);
+          return;
+        }
+        savedIds.add(id);
+        showToast("تمت الإضافة إلى المفضلة");
+      }
+      render();
+    }
+
+    window.openModal = function(id) {
+      const item = listings.find(x => x.id === id);
+      if (!item) return;
+      const isCurrentUserOwner = currentUser && currentUser.id === item.ownerId;
+      modalContent.innerHTML = `
+        <div class="modal-header">
+          <div>
+            <div style="font-size:15px;font-weight:700;">${escapeHtml(item.title)}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(item.area)} • ${escapeHtml(item.ownerType)}</div>
+          </div>
+          <button class="close-btn" onclick="closeModal()">إغلاق</button>
+        </div>
+        <div style="color:var(--accent);font-weight:700;font-size:15px;margin-top:8px;">${escapeHtml(item.priceLabel)}</div>
+        <div class="meta-row" style="margin-top:10px;">
+          <span class="meta-pill">${escapeHtml(item.rooms)}</span>
+          <span class="meta-pill">${escapeHtml(item.floor)}</span>
+          ${item.features.map(f => `<span class="meta-pill">${escapeHtml(f)}</span>`).join("")}
+        </div>
+        <p class="modal-desc">${escapeHtml(item.desc)}</p>
+        <a class="btn-map-link" href="${escapeHtml(getGoogleMapsUrl(item.mapQuery))}" target="_blank" rel="noopener noreferrer">
+          🗺️ فتح الموقع في Google Maps ↗
+        </a>
+        <div class="modal-actions">
+          <button class="btn-primary" onclick="showToast('إجراء الاتصال يظهر هنا في النسخة الفعلية')">📞 اتصال</button>
+          <button class="btn-secondary" onclick="closeModal(); activeTab='messages'; render();">💬 رسالة</button>
+        </div>
+        ${isCurrentUserOwner ? `
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" data-action="edit-listing" data-id="${escapeHtml(item.id)}">تعديل الإعلان</button>
+            <button type="button" class="btn-secondary" data-action="delete-listing" data-id="${escapeHtml(item.id)}">حذف الإعلان</button>
+          </div>
+        ` : ""}
+        ${item.images.length ? `<div class="property-gallery">${item.images.map(image => `<img src="${escapeHtml(image)}" alt="صورة السكن" />`).join("")}</div>` : ""}
+      `;
+      detailModal.classList.add("open");
+    };
+
+    window.closeModal = function() {
+      detailModal.classList.remove("open");
+    };
+
+    detailModal.addEventListener("click", e => {
+      if (e.target === detailModal) closeModal();
+    });
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextTab = btn.dataset.tab;
+        if (nextTab === "add" && !currentUser) {
+          requestSignIn(() => {
+            activeTab = "add";
+            render();
+          });
+          return;
+        }
+        activeTab = nextTab;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    wilayaFilter.addEventListener("change", render);
+    areaFilter.addEventListener("input", render);
+    maxBudgetFilter.addEventListener("change", render);
+
+    toggleViewBtn.addEventListener("click", () => {
+      isMapView = !isMapView;
+      toggleViewBtn.textContent = isMapView ? "قائمة" : "خريطة";
+      render();
+    });
+
+    function populateWilayaFilters(selectedValue = "", includeExploreFilter = true) {
+      if (includeExploreFilter && wilayaFilter) {
+        wilayaFilter.innerHTML = '<option value="all">كل الولايات</option>' +
+          algerianWilayas.map(wilaya => `<option value="${wilaya}">${wilaya}</option>`).join("");
+      }
+
+      const newWilaya = document.getElementById("newWilaya");
+      if (newWilaya) {
+        newWilaya.innerHTML = '<option value="">اختر الولاية</option>' +
+          algerianWilayas.map(wilaya => `<option value="${wilaya}">${wilaya}</option>`).join("");
+        if (selectedValue) newWilaya.value = selectedValue;
+      }
+    }
+
+    function renderPendingPhotos() {
+      const grid = document.getElementById("photoPreviewGrid");
+      const cameraBtn = document.getElementById("cameraBtn");
+      if (!grid) return;
+
+      grid.innerHTML = retainedImages.map((image, index) => `
+        <div class="photo-preview">
+          <img src="${escapeHtml(image)}" alt="صورة العقار الحالية" />
+          <button type="button" class="remove-photo" onclick="removePendingPhoto(${index}, true)" aria-label="حذف الصورة">×</button>
+        </div>
+      `).join("") + pendingImages.map((image, index) => `
+        <div class="photo-preview">
+          <img src="${image}" alt="معاينة صورة الإعلان" />
+          <button type="button" class="remove-photo" onclick="removePendingPhoto(${index})" aria-label="حذف الصورة">×</button>
+        </div>
+      `).join("");
+
+      if (cameraBtn) cameraBtn.disabled = retainedImages.length + pendingImages.length >= MAX_IMAGE_COUNT;
+      const galleryBtn = document.getElementById("galleryBtn");
+      if (galleryBtn) galleryBtn.disabled = retainedImages.length + pendingImages.length >= MAX_IMAGE_COUNT;
+    }
+
+    window.removePendingPhoto = function(index, isRetained = false) {
+      if (isRetained) removedImages.push(retainedImages.splice(index, 1)[0]);
+      else pendingImages.splice(index, 1);
+      renderPendingPhotos();
+    };
+
+    function encodeImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const image = new Image();
+          image.onload = () => {
+            const maxSide = 1600;
+            const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(image.width * scale);
+            canvas.height = Math.round(image.height * scale);
+            const context = canvas.getContext("2d");
+            if (!context) {
+              reject(new Error("تعذر تجهيز الصورة للمعاينة"));
+              return;
+            }
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          image.onerror = () => reject(new Error("تعذر قراءة الصورة"));
+          if (typeof reader.result !== "string") {
+            reject(new Error("تعذر قراءة الملف"));
+            return;
+          }
+          image.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("تعذر قراءة الملف"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addImageFiles(fileList) {
+      const available = MAX_IMAGE_COUNT - retainedImages.length - pendingImages.length;
+      const selectedFiles = Array.from(fileList);
+      const files = selectedFiles.slice(0, available);
+      const errors = [];
+
+      if (available <= 0) {
+        showToast("يمكن إضافة 5 صور كحد أقصى");
+        return;
+      }
+      if (selectedFiles.length > available) {
+        errors.push(`يمكن إضافة ${available} صور أخرى فقط (الحد الأقصى 5)`);
+      }
+
+      for (const file of files) {
+        if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+          errors.push(`${file.name || "الملف"}: الصيغ المسموحة JPG وPNG وWebP فقط`);
+          continue;
+        }
+        if (file.size > MAX_IMAGE_SIZE) {
+          errors.push(`${file.name || "الصورة"}: الحجم يتجاوز 5 ميغابايت`);
+          continue;
+        }
+        try {
+          pendingImages.push(await encodeImageFile(file));
+        } catch (error) {
+          errors.push(`${file.name || "الصورة"}: ${error.message}`);
+        }
+      }
+      renderPendingPhotos();
+      if (errors.length) {
+        const errorSummary = errors.slice(0, 2);
+        if (errors.length > 2) errorSummary.push(`ومشكلات أخرى (${errors.length - 2})`);
+        showToast(errorSummary.join("؛ "));
+      } else if (retainedImages.length + pendingImages.length >= MAX_IMAGE_COUNT) {
+        showToast("تم الوصول إلى الحد الأقصى: 5 صور");
+      }
+    }
+
+    async function captureWithCapacitorCamera() {
+      const camera = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Camera;
+      if (!camera) return false;
+
+      try {
+        const photo = await camera.getPhoto({
+          quality: 78,
+          allowEditing: false,
+          resultType: "dataUrl",
+          source: "CAMERA"
+        });
+        if (photo && photo.dataUrl) {
+          const response = await fetch(photo.dataUrl);
+          await addImageFiles([await response.blob()]);
+          return true;
+        }
+      } catch (error) {
+        if (error.message && !/cancel/i.test(error.message)) showToast("تعذر فتح الكاميرا");
+      }
+      return true;
+    }
+
+    render();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register(new URL("./sw.js", document.baseURI).href).catch(error => {
+          console.warn("تعذر تسجيل وضع العمل دون اتصال", error);
+        });
+      });
+    }
+
+    populateWilayaFilters();
+    pendingImages = [];
+    renderPendingPhotos();
+
+    contentArea.addEventListener("click", async event => {
+      const authModeButton = event.target.closest("[data-auth-mode]");
+      if (authModeButton) {
+        authMode = authModeButton.dataset.authMode;
+        render();
+        return;
+      }
+
+      const actionButton = event.target.closest("[data-action]");
+      if (actionButton) {
+        if (actionButton.dataset.action === "open-auth") requestSignIn();
+        else if (actionButton.dataset.action === "edit-listing") editListing(actionButton.dataset.id);
+        else if (actionButton.dataset.action === "delete-listing") await deleteListing(actionButton.dataset.id);
+        return;
+      }
+
+      const button = event.target.closest("button");
+      if (!button) return;
+
+      if (button.id === "galleryBtn") {
+        document.getElementById("galleryInput").click();
+      } else if (button.id === "cameraBtn") {
+        if (retainedImages.length + pendingImages.length >= MAX_IMAGE_COUNT) return;
+        const nativeHandled = await captureWithCapacitorCamera();
+        if (!nativeHandled) document.getElementById("cameraInput").click();
+      }
+    });
+
+    modalContent.addEventListener("click", async event => {
+      const actionButton = event.target.closest("[data-action]");
+      if (!actionButton) return;
+      if (actionButton.dataset.action === "edit-listing") editListing(actionButton.dataset.id);
+      else if (actionButton.dataset.action === "delete-listing") await deleteListing(actionButton.dataset.id);
+    });
+
+    contentArea.addEventListener("change", event => {
+      const input = event.target;
+      if (input.id !== "galleryInput" && input.id !== "cameraInput") return;
+      addImageFiles(input.files);
+      input.value = "";
+    });
+
+    contentArea.addEventListener("submit", async event => {
+      const form = event.target;
+      if (form.id !== "addListingForm" && form.id !== "authForm") return;
+      event.preventDefault();
+      if (form.id === "authForm") await submitAuthForm(form);
+      else await saveListing(form);
+    });
+
+    authButton.addEventListener("click", handleAuthButton);
+    initializeApp();
+  </script>
+</body>
+</html>

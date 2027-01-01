@@ -1,0 +1,13 @@
+{
+  "name": "سكنات الجزائر",
+  "short_name": "سكنات",
+  "description": "بحث عن كراء وبيع السكنات في الجزائر",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d12",
+  "theme_color": "#090d12",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl"
+}
