@@ -85,8 +85,15 @@ for (const reference of ['manifest.webmanifest', 'sw.js']) {
 for (const match of relativeAssetHtml.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
   copyLocalAsset(match[1]);
 }
-for (const match of relativeAssetHtml.matchAll(/url\(\s*(['"]?)([^)'"]+)\1\s*\)/gi)) {
-  copyLocalAsset(match[2]);
+const staticHtml = relativeAssetHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+const cssSources = [
+  ...Array.from(staticHtml.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi), match => match[1]),
+  ...Array.from(staticHtml.matchAll(/\bstyle=(["'])(.*?)\1/gi), match => match[2])
+];
+for (const cssSource of cssSources) {
+  for (const match of cssSource.matchAll(/url\(\s*(['"]?)([^)'"]+)\1\s*\)/gi)) {
+    copyLocalAsset(match[2]);
+  }
 }
 
 const builtHtml = relativeAssetHtml.replace(
