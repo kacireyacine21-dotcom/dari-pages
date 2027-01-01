@@ -30,6 +30,6 @@ VITE_GOOGLE_MAPS_API_KEY=<restricted-browser-key>
 
    افتح `http://localhost:5173`. يتولى `npm run dev` إنشاء نسخة الويب المهيأة من `.env` ثم تشغيلها.
 
-للنشر الآلي على GitHub Pages، اختر **GitHub Actions** كمصدر النشر من إعدادات **Settings → Pages**، ثم أضف المتغيرات `VITE_SUPABASE_URL` و`VITE_SUPABASE_ANON_KEY` و`VITE_GOOGLE_MAPS_API_KEY` ضمن **Settings → Secrets and variables → Actions → Variables**. سير العمل `.github/workflows/deploy-pages.yml` يبني الموقع ويرفع محتويات `www` مباشرةً؛ لذلك يعمل الموقع تحت مسار المشروع مثل `/dari/` دون بادئة `/dari/` مكررة.
+للنشر الآلي على GitHub Pages، اختر **GitHub Actions** كمصدر النشر من إعدادات **Settings → Pages**. سير العمل `.github/workflows/deploy.yml` يبني الموقع ويرفع محتويات `www` إلى الرابط `https://kacireyacine21-dotcom.github.io/dari-pages/`. لإتاحة خدمات Supabase، أضف المتغيرات العامة `VITE_SUPABASE_URL` و`VITE_SUPABASE_ANON_KEY` و`VITE_GOOGLE_MAPS_API_KEY` ضمن **Settings → Secrets and variables → Actions → Variables**. لا تضع مفتاح `service_role` في المتصفح أو ضمن متغيرات البناء.
 
 للنشر اليدوي، شغّل `npm run build` وانشر **محتويات** `www` في جذر artifact الخاص بـ Pages، وليس مجلد `www` كمسار فرعي. استخدم مفتاح Supabase العام فقط؛ RLS هو حد الصلاحيات، وليس إخفاء المفتاح.
