@@ -9,6 +9,8 @@
   <meta name="description" content="تطبيق سكنات الجزائر للكراء والبيع" />
   <title>داري — سكنات الجزائر</title>
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <style>
     :root {
       --bg-page: #090d12;
@@ -1212,7 +1214,11 @@
             showToast("كلمتا المرور غير متطابقتين");
             return;
           }
-          const { data, error } = await supabaseClient.auth.signUp({ email, password });
+          const emailRedirectTo = new URL("./", document.baseURI).href;
+          const { data, error } = await supabaseClient.auth.signUp(
+            { email, password },
+            { options: { emailRedirectTo } }
+          );
           if (error) throw error;
           if (data.session) {
             handleSessionChange(data.session);

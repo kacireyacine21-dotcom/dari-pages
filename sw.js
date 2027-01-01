@@ -6,7 +6,9 @@ const INDEX_URL = new URL('index.html', APP_ROOT).href;
 const CORE_ASSETS = [
   APP_ROOT.href,
   INDEX_URL,
-  new URL('manifest.webmanifest', APP_ROOT).href
+  new URL('manifest.webmanifest', APP_ROOT).href,
+  new URL('icons/icon-192.png', APP_ROOT).href,
+  new URL('icons/icon-512.png', APP_ROOT).href
 ];
 
 self.addEventListener('install', event => {
