@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="تطبيق سكنات الجزائر للكراء والبيع" />
+  <title>سكنات الجزائر</title>
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="top-header" id="topHeader">
+      <div class="header-title-row">
+        <span class="app-tag">🏠 سكنات الجزائر</span>
+      </div>
+
+      <div id="exploreControls">
+        <div class="location-row">
+          <select id="wilayaFilter" class="select-control" aria-label="اختر الولاية"></select>
+          <input id="areaFilter" type="text" class="input-control" placeholder="البلدية أو الحي" aria-label="البلدية أو الحي" />
+          <select id="maxBudgetFilter" class="select-control" aria-label="السقف السعري" style="max-width: 145px;"></select>
+        </div>
+
+        <div class="search-box">
+          <input id="searchInput" type="text" class="input-control" placeholder="ابحث بالحي، قرب الجامعة، أو الكلمات..." />
+          <button id="toggleViewBtn" class="view-toggle">خريطة</button>
+        </div>
+
+        <div class="chips-row" id="categoryChips">
+          <button class="chip active" data-cat="all">الكل</button>
+          <button class="chip" data-cat="شهري">كراء شهري</button>
+          <button class="chip" data-cat="يومي">كراء يومي</button>
+          <button class="chip" data-cat="طالب">غرفة / طالب</button>
+          <button class="chip" data-cat="بيع">بيع</button>
+          <button class="chip" data-cat="ماء24">💧 ماء 24/24</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-area" id="contentArea"></div>
+
+    <div class="toast" id="toastBox"></div>
+
+    <div class="modal-backdrop" id="detailModal">
+      <div class="modal-sheet" id="modalContent"></div>
+    </div>
+
+    <nav class="bottom-nav" aria-label="التنقل السفلي">
+      <button class="nav-btn active" data-tab="explore">
+        <span>🔍</span>
+        <span>اكتشف</span>
+      </button>
+      <button class="nav-btn" data-tab="saved">
+        <span>❤️</span>
+        <span>المفضلة</span>
+      </button>
+      <button class="nav-btn" data-tab="add">
+        <span>➕</span>
+        <span>أضف سكن</span>
+      </button>
+      <button class="nav-btn" data-tab="messages">
+        <span>💬</span>
+        <span>المراسلات</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

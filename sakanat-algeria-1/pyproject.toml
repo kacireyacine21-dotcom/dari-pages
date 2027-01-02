@@ -1,0 +1,27 @@
+[tool]
+name = "sakanat-algeria"
+version = "0.1.0"
+description = "A full-stack web application for real estate listings in Algeria."
+authors = ["Your Name <your.email@example.com>"]
+license = "MIT"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+dependencies = [
+    "Flask",
+    "Flask-SQLAlchemy",
+    "Flask-Migrate",
+    "Flask-Marshmallow",
+    "marshmallow-sqlalchemy",
+    "python-dotenv",
+    "requests"
+]
+
+[tool.black]
+line-length = 88
+
+[tool.isort]
+profile = "black"
