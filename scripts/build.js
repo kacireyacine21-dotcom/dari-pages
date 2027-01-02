@@ -83,8 +83,8 @@ for (const reference of ['manifest.webmanifest', 'sw.js']) {
   copyLocalAsset(reference);
 }
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
-for (const icon of manifest.icons || []) {
-  copyLocalAsset(icon.src);
+for (const asset of [...(manifest.icons || []), ...(manifest.screenshots || [])]) {
+  copyLocalAsset(asset.src);
 }
 for (const match of relativeAssetHtml.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
   copyLocalAsset(match[1]);

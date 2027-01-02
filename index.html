@@ -786,6 +786,7 @@
     let savedIds = new Set();
 
     let activeTab = "explore";
+    const startupTab = new URLSearchParams(window.location.search).get("tab");
     let activeCat = "all";
     let isMapView = false;
 
@@ -1184,6 +1185,12 @@
           showToast("تعذر تحميل المفضلة من الخادم");
         }
       }
+
+      if (startupTab === "add") {
+        openAddListing();
+        return;
+      }
+      if (startupTab === "saved") activeTab = "saved";
       render();
     }
 
@@ -1738,10 +1745,8 @@
     render();
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register(new URL("./sw.js", document.baseURI).href).catch(error => {
-          console.warn("تعذر تسجيل وضع العمل دون اتصال", error);
-        });
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(error => {
+        console.warn("تعذر تسجيل وضع العمل دون اتصال", error);
       });
     }
 
